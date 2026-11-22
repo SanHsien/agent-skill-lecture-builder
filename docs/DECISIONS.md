@@ -52,3 +52,9 @@
 **決定**：在 `example/` 補齊 `content.md` 與 `config.yaml`，保留原始 `README.md`。
 
 **理由**：上游在 `package.json` 中配置了 `"build:example": "node .agents/skills/course-page-generator/scripts/build.mjs example"`，但目錄下缺少 `content.md`，導致開箱直接報錯。補齊後讓使用者與本機門禁能直接一鍵驗收產品生成能力。
+
+## 2026-11-22：course-page-generator SKILL.md 的 OG 步驟改成附理由的一處說明
+
+**決定**：SKILL.md 三處用「⚠️／必須／不可省略」重複「build 後要產 OG 縮圖」，卻沒寫理由。改成只在 Step 3+4 的說明留一處，並寫出理由：`seo.image` 指向 `assets/og-image.jpg`（`generate-og.mjs` 輸出的固定檔名），少了這一步社群預覽圖會失效。另兩處只保留步驟本身與 Puppeteer 需求。
+
+**理由**：重複的強調語氣會讓模型過度套用，理由比語氣更能讓它在例外情況做對的判斷。這是上游檔，下次同步上游若這三行衝突，保留本 fork 版。

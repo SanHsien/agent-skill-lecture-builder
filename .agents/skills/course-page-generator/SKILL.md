@@ -70,7 +70,7 @@ description: 將講稿或非結構化筆記轉換為約定的 Markdown 格式，
 
 6. **告知使用者**：列出已建立的檔案清單，並說明下一步（補充內容或直接 build）。
 
-7. **完成後繼續 Step 2 以下流程**（確認 config → build → **OG 縮圖**）。Build 成功後**必須**立即執行 `generate-og.mjs`。
+7. **完成後繼續 Step 2 以下流程**（確認 config → build → **OG 縮圖**）。Build 成功後接著執行 `generate-og.mjs`。
 
 ---
 
@@ -292,7 +292,7 @@ YAML 完整範例：[config-example.yaml](reference/config-example.yaml)
 
 ### Step 3 + 4：執行 Build 並產生 OG 縮圖（必須連續執行）
 
-> ⚠️ **Step 3 與 Step 4 是綁定的：只要執行了 build，就必須接著產生 OG 縮圖。不可只做 build 而跳過 OG。**
+> Step 3 與 Step 4 綁定：每次 build 後都接著產生 OG 縮圖。`seo.image` 指向 `assets/og-image.jpg`，少了這一步社群預覽圖就會失效。
 
 所有指令都從 **repo 根目錄** 執行：
 
@@ -320,7 +320,7 @@ node .agents/skills/course-page-generator/scripts/generate-og.mjs course/cake
 
 **Step 4 — OG 縮圖（build 完成後自動接續）：**
 
-> ⚠️ 此步驟為**必要步驟**，每次 build 完成後都**必須**執行，不可省略。需要 Puppeteer（`npm install --save-dev puppeteer`）。
+> 需要 Puppeteer（`npm install --save-dev puppeteer`）。
 
 `generate-og.mjs` 的行為概要：
 
