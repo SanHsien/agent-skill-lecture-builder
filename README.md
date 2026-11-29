@@ -332,3 +332,7 @@ quotes:
 彈窗互動：
 - 點擊遮罩或右上角 ✕ 可關閉
 - 按 `Esc` 亦可關閉
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
